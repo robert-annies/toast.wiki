@@ -1,6 +1,6 @@
 ## Introduction
 
-To implement REST services in Ruby on Rails means usually to
+Implementing REST services in Ruby on Rails usually means to follow the steps:
 
 0. create a set of models which should be exposed resourcefully
 1. for all models write a controller, maybe with help of plugins like _make_resourceful_, or craft by hand
