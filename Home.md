@@ -1,12 +1,12 @@
 ## Introduction
 
-When implementing REST services in Ruby on Rails mostly following list of actions take place:
+To implement REST services in Ruby on Rails means usually to
 
-0. given a set of models which should be exposed resourcefully
+0. create a set of models which should be exposed resourcefully
 1. for all models write a controller, maybe with help of plugins like _make_resourceful_, or craft by hand
   * put application logic, access control, paging into the controllers actions
   * remove and add actions according to the application logic
-  * create the usual HTTP responses
+  * create the usual HTTP responses for the actions
 2. set up routing for the controllers
 
 One ends up with a lot of controllers that are similar, but not quite the same. They all mix the REST logic - which is a technical aspect - with application logic. To my experience controller code, which is quite neat at the start, gets overwhelmed by application logic and becomes hard to maintain, because it appears to be easy and quick to do that, instead of refactoring some model code. 
