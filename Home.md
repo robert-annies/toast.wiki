@@ -23,6 +23,7 @@ So where is MVC then? I think in modern web apps the VC part resides anyway in t
 
 ## Topics
 
+* [[Outlook]]
 * Security and access control
 * REST and HATEOAS (Hypermedia as the Engine of Application State)
 * Sessions
