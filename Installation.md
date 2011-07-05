@@ -1,3 +1,4 @@
+Toast comes as a _Rails engine_ in a gem:
 
 * RubyGems
 
