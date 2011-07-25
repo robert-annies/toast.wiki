@@ -3,11 +3,12 @@ The configuration of models to be exposed as resources is done in the model clas
     class Apple < ActiveRecord::Base
       ...
       resourceful_model do 
-        namespace   <NAME_SPACE>
-        media_type  <MIME_TYPE>
-        fields      <LIST OF ATTRIBUTE AND ASSOCIATION NAMES>
-        collections <LIST OF CLASS METHOD NAMES>
-      
+        namespace        <NAME_SPACE>
+        media_type       <MIME_TYPE>
+        fields           <LIST OF ATTRIBUTE AND ASSOCIATION NAMES>
+        collections      <LIST OF CLASS METHOD NAMES>
+        disallow_methods <LIST IF HTTP VERBS> 
+  
         in_collection do
           fields      <LIST OF ATTRIBUTE AND ASSOCIATION NAMES>
           collections <LIST OF CLASS METHOD NAMES>
@@ -28,6 +29,6 @@ Available configuration options:
 
 * **in_collection**: Inside the block argument a different set of **fields** and **collections** can be specified to be used when multiple model instances are submitted as arrays. If omitted the main contexts definition is applied. 
 
- 
+* **disallow_methods**: To disable one or more of the 4 methods `:get`, `:post`, `:put` or `:delete` on this resource.
 
  
