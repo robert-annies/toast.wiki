@@ -1,6 +1,6 @@
 The configuration of models to be exposed as resources is done in the model class inside the block argument of the `resourceful_model` declaration: 
 
-    class Apple < ActiveRecord::Base
+    class Tomato < ActiveRecord::Base
       ...
       resourceful_model do 
         namespace        <NAME_SPACE>
