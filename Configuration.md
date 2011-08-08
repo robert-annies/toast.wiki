@@ -6,6 +6,7 @@ The configuration of models to be exposed as resources is done in the model clas
         namespace        <NAME_SPACE>
         media_type       <MIME_TYPE>
         fields           <LIST OF ATTRIBUTE AND ASSOCIATION NAMES>
+        auto_fields      <LIST OF ATTRIBUTE NAMES>
         collections      <LIST OF CLASS METHOD NAMES>
         disallow_methods <LIST IF HTTP VERBS> 
   
@@ -24,6 +25,8 @@ Available configuration options:
 * **media_type**: The Content-Type HTTP header is set to this value. Defaults to "application/json".
 
 * **fields**: A list of symbols. Attribute and association names listed will be available for reading and writing. The default is an empty list.
+
+* **auto_fields**: A list of symbols, a subset of **fields**. Server auto generated attributes are listed here. They are allowed, but not required to be included in POST or PUT payloads sent to the service. They will always be included in responses.
 
 * **collections**: The list of symbols should denote class methods of the model that return arrays of model instances. 
 
