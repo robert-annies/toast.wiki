@@ -16,6 +16,6 @@ Toast is an experiment to separate the technical aspects of the controller (rece
 So where is MVC then? I think in modern web apps the VC part resides anyway in the client, leaving the back-end alone with the models and the business logic. In many JS frameworks even the models appear in the clients as Javascript objects as proxies using REST. What we actually need are models on the back-end side that speak REST. 
 
 ## User Manual
+At the moment I'am writing a complete manual. For now, please refer to the README file for basic use cases, and the source code. 
 
-* [[Outlook]]
 
