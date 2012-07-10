@@ -1,3 +1,0 @@
-For the next revisions I plan to include means for customization. For example views for outgoing payloads and a hook for processing incoming payloads to support arbitrary formats, like other JSON schemas, XML or whatever else. 
-
-There should be definitely a way to include access control to resources. Of course with toast 0.1.0 it's  possible to use a `before_filter` in the application controller to require a login before granting access to resources. More fine grained read/write accessibility checks configured inside the model classes would be nicer. 
