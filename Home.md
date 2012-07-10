@@ -17,15 +17,5 @@ So where is MVC then? I think in modern web apps the VC part resides anyway in t
 
 ## User Manual
 
-_The manual is a bit outdated and doesn't reflect the latest version, but version 0.3.2. There will be more configuration changes in the near future and this manual shall be updated then_
-
-* [[installation]]
-* [[configuration]]
-* [[REST API]]
-
-## Topics
-
 * [[Outlook]]
-* Security and access control
-* REST and HATEOAS (Hypermedia as the Engine of Application State)
-* Sessions
+
