@@ -1,6 +1,6 @@
 **Wiki Pages**
 
-[User Manual](User-Manual)
+[User Manual](wiki/User-Manual)
 
 ## REST Web Services with Rails & Toast
 
