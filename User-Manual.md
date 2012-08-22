@@ -1,3 +1,5 @@
+_This manual is valid for toast-v0.8.1_
+
 **Table of Contents**
 
 * [1. Introduction](#intro)
