@@ -1,4 +1,8 @@
-## Introduction
+**Wiki Pages**
+
+[User Manual](User-Manual)
+
+## REST Web Services with Rails & Toast
 
 Implementing REST services in Ruby on Rails usually means to follow the steps:
 
@@ -14,8 +18,5 @@ One ends up with a lot of controllers that are similar, but not quite the same. 
 Toast is an experiment to separate the technical aspects of the controller (receive a request, decode it, do something with a model, create a response) from the business logic to that extent that coding a specialized controller becomes unnecessary. A widely recommended strategy is to code skinny controllers. For REST they become so skinny and similar that it makes sense to use a generic controller. Whatever there is different can be configured in the model class that is to be served by it. In other words: The model defines it's own controller. 
 
 So where is MVC then? I think in modern web apps the VC part resides anyway in the client, leaving the back-end alone with the models and the business logic. In many JS frameworks even the models appear in the clients as Javascript objects as proxies using REST. What we actually need are models on the back-end side that speak REST. 
-
-## User Manual
-At the moment I'am writing a complete new manual. For now, please refer to the README file for basic use cases, and the source code. 
 
 
