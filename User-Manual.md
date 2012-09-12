@@ -94,7 +94,7 @@ explicitly, too:
     end
 
 The above permits to POST a new record (== `Coconut.create(...)` and
-to DELETE single instances (== `Coconnut.find(id).delete`):
+to DELETE single instances (== `Coconnut.find(id).destroy`):
 
     POST /coconuts
     <-- {"color": "yellow",
