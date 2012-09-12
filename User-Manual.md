@@ -1,4 +1,4 @@
-_This manual is valid for toast-v0.8.1_
+_This manual is valid for toast-v0.8.x_
 
 **Table of Contents**
 
