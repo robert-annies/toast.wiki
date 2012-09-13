@@ -301,11 +301,13 @@ The directive `pass_params_to` gives some control back to the programmer by pass
 
 1. Passing parameters to customized collection or single finders
 
-   The `collections` or `singles` directives expose class methods that return collections or      single records. Such finder methods can be put into the list of the `pass_params_to` directive. They need to accept one argument, which contains the `params`-hash.
+   The `collections` or `singles` directives expose class methods that return collections or      single records. Such finder methods can be listed in the `pass_params_to` directive. They need to accept one argument, which contains the `params`-hash.
 
 2. Passing parameters to customized association finders
 
-   Plural associations (`has_many`/`has_and_belongs_to_many`) can also receive parameters from the request URI. Here the 'Association Extension' feature of ActiveRecord is utilized. An association can be extended by passing a block or a module to the `has_many/hbtm` definition, which must define a method named `find_by_params` accepting one argument, which will contain the `params`-hash.
+   Plural associations (`has_many`/`has_and_belongs_to_many`) can also receive parameters from the request URI. Here the 'Association Extension' feature of ActiveRecord is utilized. An association can be extended by passing a block or a module to the `has_many/hbtm` definition, which must define a method named `find_by_params` accepting one argument, which will contain the `params`-hash. 
+
+Push (`<<`) and create on associations, can also receive URI parameters. They need to be overwritten with `def <<(record, params)` or `def create!(attributes, params)` respectively. 
 
 *Example:*
 
@@ -319,6 +321,12 @@ The directive `pass_params_to` gives some control back to the programmer by pass
       has_many :consumers do
         def find_by_params params
           where(["'name' = ?", params[:name]])
+        end
+        def <<(consumer, params)
+          … 
+        end
+        def create!(attributes, params)
+          … 
         end
       end
 
