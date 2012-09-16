@@ -20,6 +20,7 @@ _This manual is valid for toast-v0.8.x_
   * [3.13 Namespaces](#namespaces)
   * [3.14 Defining Media Types](#media)
   * [3.15 Customizing representation with views](#views)
+  * [3.16 Linking and unlinking existing resources](#linking)
 * [4. Default JSON Schema](#schema)
 * [5. Security](#security)
 
@@ -307,7 +308,7 @@ The directive `pass_params_to` gives some control back to the programmer by pass
 
    Plural associations (`has_many`/`has_and_belongs_to_many`) can also receive parameters from the request URI. Here the 'Association Extension' feature of ActiveRecord is utilized. An association can be extended by passing a block or a module to the `has_many/hbtm` definition, which must define a method named `find_by_params` accepting one argument, which will contain the `params`-hash. 
 
-Push (`<<`) and create on associations, can also receive URI parameters. They need to be overwritten with `def <<(record, params)` or `def create!(attributes, params)` respectively. 
+Push (`<<`) and `create!` on associations can also receive URI parameters. They need to be overwritten with `def <<(record, params)` or `def create!(attributes, params)` respectively. The `<<` method is called when a POST-Link request is issued with URI parameters (see  [3.16 Linking and unlinking existing resources](#linking) ). The `create!` method is called when a regular POST is issued on the association to create and link a new resource. 
 
 *Example:*
 
@@ -366,6 +367,10 @@ GET request URIs can be suffixed with one of the format specifier `.xml` or `.ht
 The view for single resource requests has access to the variable `@resource` which is the requested model instance. For collection resources a variable named as the plural of the model name (`balloons` for model `Balloon`) is available and contains an Array of model instances
 
 (Note, that the variable naming is subject to change due to it's inconsistency. Also the usage of format suffixes instead of media types is not in line with other toast features yet. Planned is to support custom JSON representations, too)
+
+### <a name="linking"/> 3.16 Linking and unlinking existing resources
+
+POST, PUT and DELETE on associations have a second *overloaded* variant. These requests can be issued without a payload and carry instead the HTTP Link header with a URI of an existing resource as its value. This resource is then linked to the association. A POST-Link request is used to add a resource to a collection, a PUT-Link to update a single association and DELETE-Link is used to unlink a resource from a collection or single association. 
 
 ## <a name="schema"/> 4. Default JSON schema
 
