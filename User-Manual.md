@@ -272,7 +272,7 @@ The collection representation appears in all collections made out of this model.
 
 ### <a name="assocs"/> 3.8 Exposing Associations
 
-Associations are exposed like attributes by including them in the `readables` or `writables` list. The meaning of reading an association is that a URI is provided under the association name, via which the associated record(s) can be requested with GET. To be `writable` means for associations that POST requests can be issued on the URI to created associated records (see also 3.4 Creating Records).
+Associations are exposed like attributes by including them in the `readables` or `writables` list. The meaning of reading an association is that a URI is provided under the association name, via which the associated record(s) can be requested with GET. To be `writable` means for associations that POST requests can be issued on the URI to created associated records (see also [3.5 Creating Records](#creating)).
 
 ### <a name="virtual"/> 3.9 Virtual Attributes
 
