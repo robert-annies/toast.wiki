@@ -209,7 +209,7 @@ default is the empty String.
 * `collections` The list of symbols should denote class methods of
 the model that return arrays of model instances.
 * `in_collection` Inside the block argument a different set of `readables` can be specified to be used when multiple model instances are submitted as arrays. If omitted the main contexts definition is applied.
-* `pass_params_to` URI parameters are passed on to collection or association methods in order to customize a query based on parameters, See also 3.11 Passing URI Query Parameters
+* `pass_params_to` URI parameters are passed on to collection or association methods in order to customize a query based on parameters, See also [3.12 Passing Query Parameters](#params)
 
 ### <a name="reading"/> 3.3 Reading Attributes
 
@@ -235,7 +235,7 @@ POST requests can also be issued on collection associations (`has_many`/`has_and
 
 Note, that if you set conditions in associations using the hash-variant (`:conditions => {ATTR => VALUE, ...}`), the value(s) are used for creating the record. This makes GET and POST on conditioned associations symmetric.
 
-The rules for the enclosed entity described in 3.3 Updating Attributes are also valid for creating new records.
+The rules for the enclosed entity described in [3.4 Updating Attributes](#updating) are also valid for creating new records.
 
 ### <a name="deleting"/> 3.6 Deleting Records
 
