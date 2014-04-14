@@ -212,6 +212,7 @@ default is the empty String.
 the model that return arrays of model instances.
 * `in_collection` Inside the block argument a different set of `readables` can be specified to be used when multiple model instances are submitted as arrays. If omitted the main contexts definition is applied.
 * `pass_params_to` URI parameters are passed on to collection or association methods in order to customize a query based on parameters, See also [3.12 Passing Query Parameters](#params)
+* `paginate` enables pagination on any exposed collection. 
 
 ### <a name="reading"/> 3.3 Reading Attributes
 
