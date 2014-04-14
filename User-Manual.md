@@ -63,7 +63,7 @@ the toast gem) which will respond to
          {"self":"http://www.example.com/coconuts/3","color":...,"weight":...}]
 
 given there are 3 rows in the table `coconuts`. Note that this request
-translates to the Ruby call `Coconut.all`, hence the exposition of the
+translates to the ActiveRecord call `Coconut.all`, hence the exposition of the
 `all` collection. Each of the URIs in the response will fetch the
 respective Coconut instances:
 
@@ -127,7 +127,7 @@ represented as URIs via which the associated resource(s) can be fetched:
     GET /coconut/2
     --> 200 OK
     --> {"self":       "http://www.example.com/coconuts/2",
-         "tree":      "http://www.example.com/trees/302",
+         "tree":      "http://www.example.com/coconuts/2/tree",
          "consumers": "http://www.example.com/consumers",
          "color":     "brown",
          "weight":    2.1}
