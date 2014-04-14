@@ -179,9 +179,10 @@ are all optional:
         media_type       <MIME_TYPE>
         readables        <LIST OF ATTRIBUTE AND ASSOCIATION NAMES>
         writables        <LIST OF ATTRIBUTE AND ASSOCIATION NAMES>
-        collections      <LIST OF CLASS METHODS RETURNING A COLLECTION>
+        collections      <LIST OF CLASS METHODS RETURNING A COLLECTION OR A SCOPE>
         singles          <LIST OF CLASS METHODS RETURNING A SINGLE RECORD>
         pass_params_to   <LIST, A SUBSET OF collections, singles and has_many/hbtm association names>
+        paginate         <PLURAL ASSOCIATION OR SCOPE NAME>, <OPTIONS>
         deletable
         postable
         in_collection do
