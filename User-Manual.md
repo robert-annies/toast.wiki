@@ -21,6 +21,7 @@ _This manual is valid for toast-v0.8.x_
   * [3.14 Defining Media Types](#media)
   * [3.15 Customizing representation with views](#views)
   * [3.16 Linking and unlinking existing resources](#linking)
+  * [3.17 Pagination](#pagination)
 * [4. Default JSON Schema](#schema)
 * [5. Security](#security)
 
@@ -371,6 +372,49 @@ The view for single resource requests has access to the variable `@resource` whi
 ### <a name="linking"/> 3.16 Linking and unlinking existing resources
 
 POST, PUT and DELETE on associations have a second *overloaded* variant. These requests can be issued without a payload and carry instead the HTTP Link header with a URI of an existing resource as its value. This resource is then linked to the association. A POST-Link request is used to add a resource to a collection, a PUT-Link to update a single association and DELETE-Link is used to unlink a resource from a collection or single association. 
+
+### <a name="pagination"/> 3.17 Pagination
+
+(>= 0.8.14)
+
+Collections (plural associations and scopes)  can be configured for pagination using the `paginate` directive. Such collections will be served page-wise if the query parameter `page=N` is part of the request URL, where N is the page number. 
+
+*Example:*
+
+    class Coconut < ActiveRecord::Base
+
+      acts_as_resource {
+        readables :color, :weight, :cosumers
+        collections :select_by_weight
+
+        paginate :consumers,        :page_size => 12
+        paginate :select_by_weight  # page size defaults to 30
+      }
+
+      has_many :consumers
+    end
+
+The responses of `https://www.example.com/coconuts/76/consumers?page=3` and `https://www.example.com/coconuts/123/select_by_weight?page=3&weight=4` will contain max 12 or 30 items, respectively. 
+
+The page counting starts with 1.
+
+In order to pass paging meta data back to the client the `Link` header of the response contains up to 4 links to the first, last, next and previous page: 
+
+    Link: <https://www.example.com/coconuts/76/consumers?page=4>; rel="next",
+          <https://www.example.com/coconuts/76/consumers?page=22>; rel="last",
+          <https://www.example.com/coconuts/76/consumers?page=1>; rel="first",
+          <https://www.example.com/coconuts/76/consumers?page=2>; rel="prev"
+
+#### Edge Cases
+
+In some cases not all of above links are available:
+
+* `rel="prev"` is omitted on the first page or if the result set is empty. The link points to the last page if the requested page number is larger than the total. 
+* `rel="next"` is omitted on page numbers equal or greater than the last page's number, or if the result set is empty.
+* `rel="first"` is always `?page=1`
+* `rel="last"` is `?page=1` if the result set is empty
+
+The paging links may become out-dated on volatile data. The client can recognise special situations by analysing the Link headers and should issue another request based on more recent data.
 
 ## <a name="schema"/> 4. Default JSON schema
 
