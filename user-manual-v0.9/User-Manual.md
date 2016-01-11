@@ -1,4 +1,4 @@
-_This manual is valid for toast-v0.8.x_
+_This manual is valid for toast-v0.9.x_
 
 **Table of Contents**
 
@@ -148,7 +148,7 @@ For more details see *3. Configuration* below.
 ## <a name="config"/> 3. Configuration
 
 
-### <a name="acts-as-resource"/> 3.1 The `acts_as_resource` Definition 
+### <a name="acts-as-resource"/> 3.1 The `acts_as_resource` Definition
 
 All the configuration is given inside a `acts_as_resource` block
 inside a model class, which must be an *ActiveRecord* descendant.
@@ -196,7 +196,7 @@ are all optional:
 where `LIST` is a comma separated list of symbols, everything else
 are strings.
 
-### <a name="directives"/> 3.2 Configuration Directives 
+### <a name="directives"/> 3.2 Configuration Directives
 
 * `namespace` The String argument is prepended to the route of this model. The
 default is the empty String.
@@ -205,7 +205,7 @@ default is the empty String.
 
   Toast will use the media type of the incoming request's accept header to determine which 'acts_as_resource' block is applied (there may be multiple). Secondly this media type is put into the Content-type header of responses.
 * `readables` A list of symbols. Attribute and association names listed will be available for reading. The default is an empty list.
-* `writables` A list of symbols. Attribute  names listed will be available for updating. Associations listed here allow POST to create associated records. The default is an empty list. 
+* `writables` A list of symbols. Attribute  names listed will be available for updating. Associations listed here allow POST to create associated records. The default is an empty list.
 * `postable` POST requests to create new records are accepted and executed.
 * `deletable` DELETE requests to remove records from the database are accepted and executed.
 * `collections` The list of symbols should denote class methods of
@@ -248,7 +248,7 @@ Records are removed from the database with `destroy` on DELETE requests if the `
 
 It is often desirable for models with a big number of attributes -- or heavy attributes, like texts -- to have a leaner separate representation when delivering them as lists. Toast can define 2 representations in one `acts_as_resource` block: One for representing single records and optionally one for use within collections.
 
-The `in_collection` directive opens another block, which is similar to the enclosing `acts_as_record` configuration. However, collections cannot be altered directly and have read-only character and inherit the main configuration. Supported directives in `in_collection` are: `readables` and `media_type`. 
+The `in_collection` directive opens another block, which is similar to the enclosing `acts_as_record` configuration. However, collections cannot be altered directly and have read-only character and inherit the main configuration. Supported directives in `in_collection` are: `readables` and `media_type`.
 
 The purpose is to make the `readables` list only a subset of the main one and/or expose aggregated information, counters, teasers and such.
 
@@ -309,9 +309,9 @@ The directive `pass_params_to` gives some control back to the programmer by pass
 
 2. Passing parameters to customized association finders
 
-   Plural associations (`has_many`/`has_and_belongs_to_many`) can also receive parameters from the request URI. Here the 'Association Extension' feature of ActiveRecord is utilized. An association can be extended by passing a block or a module to the `has_many/hbtm` definition, which must define a method named `find_by_params` accepting one argument, which will contain the `params`-hash. 
+   Plural associations (`has_many`/`has_and_belongs_to_many`) can also receive parameters from the request URI. Here the 'Association Extension' feature of ActiveRecord is utilized. An association can be extended by passing a block or a module to the `has_many/hbtm` definition, which must define a method named `find_by_params` accepting one argument, which will contain the `params`-hash.
 
-Push (`<<`) and `create!` on associations can also receive URI parameters. They need to be overwritten with `def <<(record, params)` or `def create!(attributes, params)` respectively. The `<<` method is called when a POST-Link request is issued with URI parameters (see  [3.16 Linking and unlinking existing resources](#linking) ). The `create!` method is called when a regular POST is issued on the association to create and link a new resource. 
+Push (`<<`) and `create!` on associations can also receive URI parameters. They need to be overwritten with `def <<(record, params)` or `def create!(attributes, params)` respectively. The `<<` method is called when a POST-Link request is issued with URI parameters (see  [3.16 Linking and unlinking existing resources](#linking) ). The `create!` method is called when a regular POST is issued on the association to create and link a new resource.
 
 *Example:*
 
@@ -327,10 +327,10 @@ Push (`<<`) and `create!` on associations can also receive URI parameters. They 
           where(["'name' = ?", params[:name]])
         end
         def <<(consumer, params)
-          … 
+          …
         end
         def create!(attributes, params)
-          … 
+          …
         end
       end
 
@@ -373,13 +373,13 @@ The view for single resource requests has access to the variable `@resource` whi
 
 ### <a name="linking"/> 3.16 Linking and unlinking existing resources
 
-POST, PUT and DELETE on associations have a second *overloaded* variant. These requests can be issued without a payload and carry instead the HTTP Link header with a URI of an existing resource as its value. This resource is then linked to the association. A POST-Link request is used to add a resource to a collection, a PUT-Link to update a single association and DELETE-Link is used to unlink a resource from a collection or single association. 
+POST, PUT and DELETE on associations have a second *overloaded* variant. These requests can be issued without a payload and carry instead the HTTP Link header with a URI of an existing resource as its value. This resource is then linked to the association. A POST-Link request is used to add a resource to a collection, a PUT-Link to update a single association and DELETE-Link is used to unlink a resource from a collection or single association.
 
 ### <a name="pagination"/> 3.17 Pagination
 
 (>= 0.8.14)
 
-Collections (plural associations and scopes)  can be configured for pagination using the `paginate` directive. Such collections will be served page-wise if the query parameter `page=N` is part of the request URL, where N is the page number. 
+Collections (plural associations and scopes)  can be configured for pagination using the `paginate` directive. Such collections will be served page-wise if the query parameter `page=N` is part of the request URL, where N is the page number.
 
 *Example:*
 
@@ -396,11 +396,11 @@ Collections (plural associations and scopes)  can be configured for pagination u
       has_many :consumers
     end
 
-The responses of `https://www.example.com/coconuts/76/consumers?page=3` and `https://www.example.com/coconuts/123/select_by_weight?page=3&weight=4` will contain max 12 or 30 items, respectively. 
+The responses of `https://www.example.com/coconuts/76/consumers?page=3` and `https://www.example.com/coconuts/123/select_by_weight?page=3&weight=4` will contain max 12 or 30 items, respectively.
 
 The page counting starts with 1.
 
-In order to pass paging meta data back to the client the `Link` header of the response contains up to 4 links to the first, last, next and previous page: 
+In order to pass paging meta data back to the client the `Link` header of the response contains up to 4 links to the first, last, next and previous page:
 
     Link: <https://www.example.com/coconuts/76/consumers?page=4>; rel="next",
           <https://www.example.com/coconuts/76/consumers?page=22>; rel="last",
@@ -411,7 +411,7 @@ In order to pass paging meta data back to the client the `Link` header of the re
 
 In some cases not all of above links are available:
 
-* `rel="prev"` is omitted on the first page or if the result set is empty. The link points to the last page if the requested page number is larger than the total. 
+* `rel="prev"` is omitted on the first page or if the result set is empty. The link points to the last page if the requested page number is larger than the total.
 * `rel="next"` is omitted on page numbers equal or greater than the last page's number, or if the result set is empty.
 * `rel="first"` is always `?page=1`
 * `rel="last"` is `?page=1` if the result set is empty
