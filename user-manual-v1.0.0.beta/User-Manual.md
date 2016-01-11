@@ -94,14 +94,38 @@ represented as URIs via which the associated resource(s) can be fetched:
 
 together with `config/toast-api/coconut.rb`:
 
+expose Coconut's association :tree via get. Allow do...end, Intercept do...end
+
     expose(Coconut) {
       readables :color, :weight
       deletable
       postable
 
-      association :tree
-      association :consumers
+      association(:tree) {
+        via_get {
+          allow do ||
+          end
+        }
+      }
+
+      association(:consumers) {
+        via_get {
+          allow do |user, options|
+            user.role == 'chief'
+          end
+        }
+
+        via_post {
+          allow do |user, options|
+            user.role == 'chief'
+          end
+          intercept do |coconut, new_consumer, relation, options|
+             ...
+          end
+        }
+      }
     }
+
 
     GET /coconut/2
     --> 200 OK
@@ -111,7 +135,6 @@ together with `config/toast-api/coconut.rb`:
          "color":     "brown",
          "weight":    2.1}
 
-By default the association URLs are GET-able only. For more details see *3. Configuration* below.
 
 ## <a name="install"/> 2. Installation
 
