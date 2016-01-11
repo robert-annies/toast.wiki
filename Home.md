@@ -1,8 +1,5 @@
 **Wiki Pages**
 
-* [User Manual (v0.9)]
-* [User Manual (v1.0.0.beta)]
-
 ## REST Web Services with Rails & Toast
 
 Implementing REST services in Ruby on Rails usually means to follow the steps:
