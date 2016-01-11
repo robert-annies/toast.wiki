@@ -2,7 +2,7 @@ _This manual is valid for toast-v1.0.0.beta (manual in development)_
 
 **Table of Contents**
 
-* [1. Introduction](wiki/Introduction)
+* [1. Introduction](Introduction)
 
 
 
