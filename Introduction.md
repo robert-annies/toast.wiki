@@ -1,3 +1,5 @@
+_This manual is valid for toast-v1.0.0.beta (manual in development)_
+
 Toast is a generic Ruby on Rails controller that provides a REST
 interface for ActiveRecord models. For each model a HTTP interface can
 be configured. The configuration declares which of its attributes are
