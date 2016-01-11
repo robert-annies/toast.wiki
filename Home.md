@@ -1,7 +1,7 @@
 **Wiki Pages**
 
-* [User Manual (v0.9)](wiki/user-manual-v0.9/User-Manual)
-* [User Manual (v1.0.0.beta)](wiki/user-manual-v1.0.0.beta/User-Manual)
+* [User Manual (v0.9)]
+* [User Manual (v1.0.0.beta)]
 
 ## REST Web Services with Rails & Toast
 
