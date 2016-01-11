@@ -103,7 +103,8 @@ expose Coconut's association :tree via get. Allow do...end, Intercept do...end
 
       association(:tree) {
         via_get {
-          allow do ||
+          allow do |user, options|
+            true
           end
         }
       }
