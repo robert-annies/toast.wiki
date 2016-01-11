@@ -30,7 +30,7 @@ Toast v1 aims to simplify and separate the API configuration from the models, bu
 
 As an important extension in Toast v1 an authorization policy DSL will be integrated.
 
-More on the new configuration style  can be read in the [New User Manual](wiki/user-manual-v1.0.0.beta/User-Manual), which I am currently outlining.
+More on the new configuration style  can be read in the [New User Manual](wiki/User-Manual-(v1.0.0.beta)), which I am currently outlining.
 
 Toast v1 will be made for Rails 5 only.
 
