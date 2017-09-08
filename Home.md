@@ -1,5 +1,24 @@
-**Wiki Pages**
+## Toast v1.0.0 is released 
 
+The new Gem is ready to use and new DSL feels very good. While I was porting a large API from Toast v0.9 to the new one I could eliminate a lot of early issues and now it seems quite stable. Please see also the new [Manual](https://robokopp.github.io/toast/index), which is an important resource to use Toast efficiently.
+
+[Robert, 2017-09-09]
+
+## Advancing Toast
+
+While the above outlined idea was successfully applied in toast up to v0.9 to productive applications some aspects of the configuration and implementation can be improved for better maintainability. Especially adaptations of requests using URL parameters are involved and hard to debug. Also model classes become bloated by the configurations and overloading associations.
+
+The API configuration resides in a separate directory as Ruby files for each exposed model.
+
+Toast v1 aims to simplify and separate the API configuration from the models, but it will remain a configuration. Only extensions to associations must still be programmed for processing URL parameters and implementing specific business logic.
+
+As an important extension in Toast v1 an authorization policy DSL will be integrated.
+
+More on the new configuration style  can be read in the [New User Manual](https://robokopp.github.io/toast/index), which I am outlining. 
+
+Toast v1 will be made for Rails 5 only.
+
+[Robert, 2016-01-11]
 ## REST Web Services with Rails & Toast
 
 Implementing REST services in Ruby on Rails usually means to follow the steps:
@@ -19,19 +38,4 @@ So where is MVC then? I think in modern web apps the VC part resides anyway in t
 
 [Robert, 2012-08-22]
 
-## Advancing Toast
 
-
-While the above outlined idea was successfully applied in toast up to v0.9 to productive applications some aspects of the configuration and implementation can be improved for better maintainability. Especially adaptations of requests using URL parameters are involved and hard to debug. Also model classes become bloated by the configurations and overloading associations.
-
-The API configuration resides in a separate directory as Ruby files for each exposed model.
-
-Toast v1 aims to simplify and separate the API configuration from the models, but it will remain a configuration. Only extensions to associations must still be programmed for processing URL parameters and implementing specific business logic.
-
-As an important extension in Toast v1 an authorization policy DSL will be integrated.
-
-More on the new configuration style  can be read in the [New User Manual](https://robokopp.github.io/toast/index), which is ready. 
-
-Toast v1 will be made for Rails 5 only.
-
-[Robert, 2016-01-11]
