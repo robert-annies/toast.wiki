@@ -1,4 +1,4 @@
-_This manual is valid for toast-v0.9.x_
+_This manual covers Toast v0.9. For Toast v1.0 see the [current manual](https://robokopp.github.io/toast/index)._
 
 **Table of Contents**
 
