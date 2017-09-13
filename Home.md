@@ -1,3 +1,7 @@
+## Support for Rails 4.2
+
+Since Toast is just a Rack application it did not take much to make it work in Rails 4.2, so it was possible to decrease the dependency to Rails 4.2.9. But I won't go back further, testing gets more tricky. 
+
 ## Toast v1.0.0 is released 
 
 The new Gem is ready to use and new DSL feels very good. While I was porting a large API from Toast v0.9 to the new one I could eliminate a lot of early issues and now it seems quite stable. Please see also the new [Manual](https://robokopp.github.io/toast/index), which is an important resource to use Toast efficiently.
