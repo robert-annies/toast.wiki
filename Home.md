@@ -1,6 +1,8 @@
 ## Support for Rails 4.2
 
-Since Toast is just a Rack application it did not take much to make it work in Rails 4.2, so it was possible to decrease the dependency to Rails 4.2.9. But I won't go back further, testing gets more tricky. 
+Since Toast is just a Rack application it did not take much to make it work in Rails 4.2, so it was possible to decrease the dependency to Rails 4.2.9 as of Toast v1.0.2. But I won't go back further, testing gets more tricky. 
+
+[Robert, 2017-09-13]
 
 ## Toast v1.0.0 is released 
 
